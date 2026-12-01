@@ -14204,7 +14204,7 @@
                         "optional": true,
                         "default": {
                             "available": true,
-                            "value": ""
+                            "value": "TournayreLabs\\Common\\Exception\\BadFunctionCallException"
                         },
                         "variadic": false,
                         "passedByReference": false
@@ -14382,7 +14382,7 @@
                         "optional": true,
                         "default": {
                             "available": true,
-                            "value": ""
+                            "value": "TournayreLabs\\Common\\Exception\\BadMethodCallException"
                         },
                         "variadic": false,
                         "passedByReference": false
@@ -14560,7 +14560,7 @@
                         "optional": true,
                         "default": {
                             "available": true,
-                            "value": ""
+                            "value": "TournayreLabs\\Common\\Exception\\DomainException"
                         },
                         "variadic": false,
                         "passedByReference": false
@@ -14738,7 +14738,7 @@
                         "optional": true,
                         "default": {
                             "available": true,
-                            "value": ""
+                            "value": "TournayreLabs\\Common\\Exception\\InvalidArgumentException"
                         },
                         "variadic": false,
                         "passedByReference": false
@@ -14916,7 +14916,7 @@
                         "optional": true,
                         "default": {
                             "available": true,
-                            "value": ""
+                            "value": "TournayreLabs\\Common\\Exception\\LengthException"
                         },
                         "variadic": false,
                         "passedByReference": false
@@ -15180,7 +15180,7 @@
                         "optional": true,
                         "default": {
                             "available": true,
-                            "value": ""
+                            "value": "TournayreLabs\\Common\\Exception\\Loggable\\BadFunctionCallLoggableException"
                         },
                         "variadic": false,
                         "passedByReference": false
@@ -15486,7 +15486,7 @@
                         "optional": true,
                         "default": {
                             "available": true,
-                            "value": ""
+                            "value": "TournayreLabs\\Common\\Exception\\Loggable\\BadMethodCallLoggableException"
                         },
                         "variadic": false,
                         "passedByReference": false
@@ -15792,7 +15792,7 @@
                         "optional": true,
                         "default": {
                             "available": true,
-                            "value": ""
+                            "value": "TournayreLabs\\Common\\Exception\\Loggable\\DomainLoggableException"
                         },
                         "variadic": false,
                         "passedByReference": false
@@ -16098,7 +16098,7 @@
                         "optional": true,
                         "default": {
                             "available": true,
-                            "value": ""
+                            "value": "TournayreLabs\\Common\\Exception\\Loggable\\InvalidArgumentLoggableException"
                         },
                         "variadic": false,
                         "passedByReference": false
@@ -16404,7 +16404,7 @@
                         "optional": true,
                         "default": {
                             "available": true,
-                            "value": ""
+                            "value": "TournayreLabs\\Common\\Exception\\Loggable\\LengthLoggableException"
                         },
                         "variadic": false,
                         "passedByReference": false
@@ -16710,7 +16710,7 @@
                         "optional": true,
                         "default": {
                             "available": true,
-                            "value": ""
+                            "value": "TournayreLabs\\Common\\Exception\\Loggable\\LogicLoggableException"
                         },
                         "variadic": false,
                         "passedByReference": false
@@ -17016,7 +17016,7 @@
                         "optional": true,
                         "default": {
                             "available": true,
-                            "value": ""
+                            "value": "TournayreLabs\\Common\\Exception\\Loggable\\MutableLoggableException"
                         },
                         "variadic": false,
                         "passedByReference": false
@@ -17354,7 +17354,7 @@
                         "optional": true,
                         "default": {
                             "available": true,
-                            "value": ""
+                            "value": "TournayreLabs\\Common\\Exception\\Loggable\\NullLoggableException"
                         },
                         "variadic": false,
                         "passedByReference": false
@@ -17692,7 +17692,7 @@
                         "optional": true,
                         "default": {
                             "available": true,
-                            "value": ""
+                            "value": "TournayreLabs\\Common\\Exception\\Loggable\\OutOfBoundsLoggableException"
                         },
                         "variadic": false,
                         "passedByReference": false
@@ -17998,7 +17998,7 @@
                         "optional": true,
                         "default": {
                             "available": true,
-                            "value": ""
+                            "value": "TournayreLabs\\Common\\Exception\\Loggable\\OutOfRangeLoggableException"
                         },
                         "variadic": false,
                         "passedByReference": false
@@ -18304,7 +18304,7 @@
                         "optional": true,
                         "default": {
                             "available": true,
-                            "value": ""
+                            "value": "TournayreLabs\\Common\\Exception\\Loggable\\OverflowLoggableException"
                         },
                         "variadic": false,
                         "passedByReference": false
@@ -18610,7 +18610,7 @@
                         "optional": true,
                         "default": {
                             "available": true,
-                            "value": ""
+                            "value": "TournayreLabs\\Common\\Exception\\Loggable\\RangeLoggableException"
                         },
                         "variadic": false,
                         "passedByReference": false
@@ -18916,7 +18916,7 @@
                         "optional": true,
                         "default": {
                             "available": true,
-                            "value": ""
+                            "value": "TournayreLabs\\Common\\Exception\\Loggable\\RuntimeLoggableException"
                         },
                         "variadic": false,
                         "passedByReference": false
@@ -19222,7 +19222,7 @@
                         "optional": true,
                         "default": {
                             "available": true,
-                            "value": ""
+                            "value": "TournayreLabs\\Common\\Exception\\Loggable\\UnderflowLoggableException"
                         },
                         "variadic": false,
                         "passedByReference": false
@@ -19528,7 +19528,7 @@
                         "optional": true,
                         "default": {
                             "available": true,
-                            "value": ""
+                            "value": "TournayreLabs\\Common\\Exception\\Loggable\\UnexpectedValueLoggableException"
                         },
                         "variadic": false,
                         "passedByReference": false
@@ -19748,7 +19748,7 @@
                         "optional": true,
                         "default": {
                             "available": true,
-                            "value": ""
+                            "value": "TournayreLabs\\Common\\Exception\\LogicException"
                         },
                         "variadic": false,
                         "passedByReference": false
@@ -19926,7 +19926,7 @@
                         "optional": true,
                         "default": {
                             "available": true,
-                            "value": ""
+                            "value": "TournayreLabs\\Common\\Exception\\MutableException"
                         },
                         "variadic": false,
                         "passedByReference": false
@@ -20114,7 +20114,7 @@
                         "optional": true,
                         "default": {
                             "available": true,
-                            "value": ""
+                            "value": "TournayreLabs\\Common\\Exception\\NullException"
                         },
                         "variadic": false,
                         "passedByReference": false
@@ -20302,7 +20302,7 @@
                         "optional": true,
                         "default": {
                             "available": true,
-                            "value": ""
+                            "value": "TournayreLabs\\Common\\Exception\\OutOfBoundsException"
                         },
                         "variadic": false,
                         "passedByReference": false
@@ -20480,7 +20480,7 @@
                         "optional": true,
                         "default": {
                             "available": true,
-                            "value": ""
+                            "value": "TournayreLabs\\Common\\Exception\\OutOfRangeException"
                         },
                         "variadic": false,
                         "passedByReference": false
@@ -20658,7 +20658,7 @@
                         "optional": true,
                         "default": {
                             "available": true,
-                            "value": ""
+                            "value": "TournayreLabs\\Common\\Exception\\OverflowException"
                         },
                         "variadic": false,
                         "passedByReference": false
@@ -20836,7 +20836,7 @@
                         "optional": true,
                         "default": {
                             "available": true,
-                            "value": ""
+                            "value": "TournayreLabs\\Common\\Exception\\RangeException"
                         },
                         "variadic": false,
                         "passedByReference": false
@@ -21014,7 +21014,7 @@
                         "optional": true,
                         "default": {
                             "available": true,
-                            "value": ""
+                            "value": "TournayreLabs\\Common\\Exception\\RuntimeException"
                         },
                         "variadic": false,
                         "passedByReference": false
@@ -21192,7 +21192,7 @@
                         "optional": true,
                         "default": {
                             "available": true,
-                            "value": ""
+                            "value": "TournayreLabs\\Common\\Exception\\UnderflowException"
                         },
                         "variadic": false,
                         "passedByReference": false
@@ -21370,7 +21370,7 @@
                         "optional": true,
                         "default": {
                             "available": true,
-                            "value": ""
+                            "value": "TournayreLabs\\Common\\Exception\\UnexpectedValueException"
                         },
                         "variadic": false,
                         "passedByReference": false

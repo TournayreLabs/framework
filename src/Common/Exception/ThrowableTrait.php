@@ -18,9 +18,9 @@ trait ThrowableTrait
 {
     private readonly string $throwableIdentifier;
 
-    public function __construct(string $message = '', int $code = 0, ?\Throwable $previous = null, string $identifier = '')
+    public function __construct(string $message = '', int $code = 0, ?\Throwable $previous = null, string $identifier = self::class)
     {
-        $this->throwableIdentifier = '' === $identifier ? self::class : $identifier;
+        $this->throwableIdentifier = $identifier;
 
         parent::__construct($message, $code, $previous);
     }
