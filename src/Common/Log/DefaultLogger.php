@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace TournayreLabs\Common\Log;
 
-use TournayreLabs\Contracts\Log\LoggerInterface;
 use TournayreLabs\Contracts\Exception\IdentifiedThrowableInterface;
+use TournayreLabs\Contracts\Log\LoggerInterface;
 
 /**
  * Logger implementation that forwards messages to a PSR logger with a prefix.

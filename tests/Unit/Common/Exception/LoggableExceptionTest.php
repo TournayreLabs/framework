@@ -5,10 +5,10 @@ declare(strict_types=1);
 namespace TournayreLabs\Tests\Unit\Common\Exception;
 
 use PHPUnit\Framework\TestCase;
+use Psr\Log\LoggerInterface as PsrLoggerInterface;
 use TournayreLabs\Common\Exception\Loggable\RuntimeLoggableException;
 use TournayreLabs\Common\Log\DefaultLogger;
 use TournayreLabs\Contracts\Log\LoggerInterface;
-use Psr\Log\LoggerInterface as PsrLoggerInterface;
 
 final class LoggableExceptionTest extends TestCase
 {
@@ -34,7 +34,8 @@ final class LoggableExceptionTest extends TestCase
         $previous = new \Exception('Previous');
         $exception = RuntimeLoggableException::new($logger, 'Failure', 42, ['source' => 'api'])
             ->withPrevious($previous)
-            ->withIdentifier('operation.failed');
+            ->withIdentifier('operation.failed')
+        ;
 
         self::assertSame('operation.failed', $exception->identifier());
         self::assertSame($previous, $exception->getPrevious());
@@ -44,7 +45,8 @@ final class LoggableExceptionTest extends TestCase
     {
         $psrLogger = $this->createMock(PsrLoggerInterface::class);
         $exception = RuntimeLoggableException::new($this->createMock(LoggerInterface::class), 'Failure')
-            ->withIdentifier('operation.failed');
+            ->withIdentifier('operation.failed')
+        ;
 
         $psrLogger->expects(self::once())->method('error')->with('Failure', self::callback(
             static fn (array $context): bool => $context['error_id'] === 'operation.failed'

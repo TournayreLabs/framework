@@ -6,6 +6,7 @@ namespace TournayreLabs\Common\Exception;
 
 use TournayreLabs\Contracts\Exception\IdentifiedThrowableInterface;
 use TournayreLabs\Contracts\Exception\ThrowableInterface;
+use TournayreLabs\Primitives\String_;
 
 /**
  * Trait implementing common functionality for throwable objects.
@@ -15,7 +16,15 @@ use TournayreLabs\Contracts\Exception\ThrowableInterface;
  */
 trait ThrowableTrait
 {
-    private ?string $throwableIdentifier = null;
+    private readonly string $throwableIdentifier;
+
+    public function __construct(string $message = '', int $code = 0, ?\Throwable $previous = null, ?string $identifier = null)
+    {
+        $this->throwableIdentifier = self::identifierOrDefault($identifier);
+
+        parent::__construct($message, $code, $previous);
+    }
+
     /**
      * Creates a new instance from an existing throwable.
      *
@@ -43,8 +52,7 @@ trait ThrowableTrait
      */
     public function withPrevious(\Throwable $previous): self
     {
-        return (new self($this->message, $this->code, $previous))
-            ->withIdentifier($this->identifier());
+        return new self($this->message, $this->code, $previous, $this->identifier());
     }
 
     /**
@@ -62,19 +70,26 @@ trait ThrowableTrait
 
     public function identifier(): string
     {
-        return $this->throwableIdentifier ?? self::class;
+        return $this->throwableIdentifier;
     }
 
     public function withIdentifier(string $identifier): self
     {
-        if ('' === trim($identifier)) {
-            throw new \InvalidArgumentException('Exception identifier cannot be empty.');
+        return new self($this->message, $this->code, $this->getPrevious(), $identifier);
+    }
+
+    private static function identifierOrDefault(?string $identifier): string
+    {
+        if (null === $identifier) {
+            return self::class;
         }
 
-        $exception = new self($this->message, $this->code, $this->getPrevious());
-        $exception->throwableIdentifier = $identifier;
+        $value = String_::fromString($identifier)->trim()->toString();
+        if ('' !== $value) {
+            return $identifier;
+        }
 
-        return $exception;
+        throw new \InvalidArgumentException('Exception identifier cannot be empty.');
     }
 
     /**

@@ -7,13 +7,14 @@ namespace TournayreLabs\Common\Exception\Loggable;
 use TournayreLabs\Contracts\Exception\IdentifiedThrowableInterface;
 use TournayreLabs\Contracts\Exception\ThrowableInterface;
 use TournayreLabs\Contracts\Log\LoggerInterface;
+use TournayreLabs\Primitives\String_;
 
 /**
  * Trait implementing common functionality for loggable throwable objects.
  */
 trait LoggableThrowableTrait
 {
-    private ?string $throwableIdentifier = null;
+    private readonly string $throwableIdentifier;
     private readonly LoggerInterface $logger;
 
     /**
@@ -24,10 +25,11 @@ trait LoggableThrowableTrait
     /**
      * @param array<array-key, mixed> $context
      */
-    public function __construct(LoggerInterface $logger, string $message = '', int $code = 0, ?\Throwable $previous = null, array $context = [])
+    public function __construct(LoggerInterface $logger, string $message = '', int $code = 0, ?\Throwable $previous = null, array $context = [], ?string $identifier = null)
     {
         $this->logger = $logger;
         $this->context = $context;
+        $this->throwableIdentifier = self::identifierOrDefault($identifier);
 
         parent::__construct($message, $code, $previous);
     }
@@ -48,8 +50,7 @@ trait LoggableThrowableTrait
 
     public function withPrevious(\Throwable $previous): self
     {
-        return (new self($this->logger, $this->message, $this->code, $previous, $this->context))
-            ->withIdentifier($this->identifier());
+        return new self($this->logger, $this->message, $this->code, $previous, $this->context, $this->identifier());
     }
 
     /**
@@ -62,19 +63,26 @@ trait LoggableThrowableTrait
 
     public function identifier(): string
     {
-        return $this->throwableIdentifier ?? self::class;
+        return $this->throwableIdentifier;
     }
 
     public function withIdentifier(string $identifier): self
     {
-        if ('' === trim($identifier)) {
-            throw new \InvalidArgumentException('Exception identifier cannot be empty.');
+        return new self($this->logger, $this->message, $this->code, $this->getPrevious(), $this->context, $identifier);
+    }
+
+    private static function identifierOrDefault(?string $identifier): string
+    {
+        if (null === $identifier) {
+            return self::class;
         }
 
-        $exception = new self($this->logger, $this->message, $this->code, $this->getPrevious(), $this->context);
-        $exception->throwableIdentifier = $identifier;
+        $value = String_::fromString($identifier)->trim()->toString();
+        if ('' !== $value) {
+            return $identifier;
+        }
 
-        return $exception;
+        throw new \InvalidArgumentException('Exception identifier cannot be empty.');
     }
 
     /**
