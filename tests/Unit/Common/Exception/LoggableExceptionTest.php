@@ -49,7 +49,7 @@ final class LoggableExceptionTest extends TestCase
         ;
 
         $psrLogger->expects(self::once())->method('error')->with('Failure', self::callback(
-            static fn (array $context): bool => $context['error_id'] === 'operation.failed'
+            static fn (array $context): bool => 'operation.failed' === $context['error_id']
                 && $context['exception'] === $exception,
         ));
 
