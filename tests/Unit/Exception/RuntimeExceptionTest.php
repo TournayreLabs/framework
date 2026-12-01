@@ -16,6 +16,25 @@ final class RuntimeExceptionTest extends TestCase
         self::assertInstanceOf(RuntimeException::class, $exception); // @phpstan-ignore-line
         self::assertSame('Test message', $exception->getMessage());
         self::assertSame(123, $exception->getCode());
+        self::assertSame(RuntimeException::class, $exception->identifier());
+    }
+
+    public function testWithIdentifierReturnsCopyAndPreservesPrevious(): void
+    {
+        $previous = new \Exception('Previous exception');
+        $exception = RuntimeException::new('Failure')->withPrevious($previous)->withIdentifier('file.not_found');
+
+        self::assertSame('file.not_found', $exception->identifier());
+        self::assertSame($previous, $exception->getPrevious());
+    }
+
+    public function testFromThrowablePreservesIdentifier(): void
+    {
+        $previous = RuntimeException::new('Failure')->withIdentifier('file.not_found');
+        $exception = RuntimeException::fromThrowable($previous);
+
+        self::assertSame('file.not_found', $exception->identifier());
+        self::assertSame($previous, $exception->getPrevious());
     }
 
     public function testFromThrowable(): void

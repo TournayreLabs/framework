@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace TournayreLabs\Common\Exception\Loggable;
 
+use TournayreLabs\Contracts\Exception\IdentifiedThrowableInterface;
 use TournayreLabs\Contracts\Exception\ThrowableInterface;
 use TournayreLabs\Contracts\Log\LoggerInterface;
 
@@ -12,6 +13,7 @@ use TournayreLabs\Contracts\Log\LoggerInterface;
  */
 trait LoggableThrowableTrait
 {
+    private ?string $throwableIdentifier = null;
     private readonly LoggerInterface $logger;
 
     /**
@@ -35,14 +37,19 @@ trait LoggableThrowableTrait
      */
     public static function fromThrowable(LoggerInterface $logger, \Throwable $throwable, array $context = []): self
     {
-        return self::new($logger, $throwable->getMessage(), $throwable->getCode(), $context)
+        $exception = self::new($logger, $throwable->getMessage(), $throwable->getCode(), $context)
             ->withPrevious($throwable)
         ;
+
+        return $throwable instanceof IdentifiedThrowableInterface
+            ? $exception->withIdentifier($throwable->identifier())
+            : $exception;
     }
 
     public function withPrevious(\Throwable $previous): self
     {
-        return new self($this->logger, $this->message, $this->code, $previous, $this->context);
+        return (new self($this->logger, $this->message, $this->code, $previous, $this->context))
+            ->withIdentifier($this->identifier());
     }
 
     /**
@@ -51,6 +58,23 @@ trait LoggableThrowableTrait
     public static function new(LoggerInterface $logger, string $message = '', int $code = 0, array $context = []): self
     {
         return new self($logger, $message, $code, null, $context);
+    }
+
+    public function identifier(): string
+    {
+        return $this->throwableIdentifier ?? self::class;
+    }
+
+    public function withIdentifier(string $identifier): self
+    {
+        if ('' === trim($identifier)) {
+            throw new \InvalidArgumentException('Exception identifier cannot be empty.');
+        }
+
+        $exception = new self($this->logger, $this->message, $this->code, $this->getPrevious(), $this->context);
+        $exception->throwableIdentifier = $identifier;
+
+        return $exception;
     }
 
     /**
