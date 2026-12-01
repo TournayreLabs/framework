@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace TournayreLabs\Common\Log;
 
+use TournayreLabs\Contracts\Exception\IdentifiedThrowableInterface;
 use TournayreLabs\Contracts\Log\LoggerInterface;
 
 /**
@@ -22,6 +23,9 @@ final class DefaultLogger extends AbstractLogger implements LoggerInterface
     {
         $context['exception'] = $exception;
         $context['trace'] = $exception->getTrace();
+        if ($exception instanceof IdentifiedThrowableInterface) {
+            $context['error_id'] = $exception->identifier();
+        }
 
         $this->logger->error($exception->getMessage(), $context);
     }

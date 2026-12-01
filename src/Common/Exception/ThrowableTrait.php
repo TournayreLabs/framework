@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace TournayreLabs\Common\Exception;
 
+use TournayreLabs\Contracts\Exception\IdentifiedThrowableInterface;
 use TournayreLabs\Contracts\Exception\ThrowableInterface;
+use TournayreLabs\Primitives\String_;
 
 /**
  * Trait implementing common functionality for throwable objects.
@@ -14,6 +16,15 @@ use TournayreLabs\Contracts\Exception\ThrowableInterface;
  */
 trait ThrowableTrait
 {
+    private readonly string $throwableIdentifier;
+
+    public function __construct(string $message = '', int $code = 0, ?\Throwable $previous = null, string $identifier = self::class)
+    {
+        $this->throwableIdentifier = $identifier;
+
+        parent::__construct($message, $code, $previous);
+    }
+
     /**
      * Creates a new instance from an existing throwable.
      *
@@ -23,9 +34,13 @@ trait ThrowableTrait
      */
     public static function fromThrowable(\Throwable $throwable): self
     {
-        return self::new($throwable->getMessage(), $throwable->getCode())
+        $exception = self::new($throwable->getMessage(), $throwable->getCode())
             ->withPrevious($throwable)
         ;
+
+        return $throwable instanceof IdentifiedThrowableInterface
+            ? $exception->withIdentifier($throwable->identifier())
+            : $exception;
     }
 
     /**
@@ -37,7 +52,7 @@ trait ThrowableTrait
      */
     public function withPrevious(\Throwable $previous): self
     {
-        return new self($this->message, $this->code, $previous);
+        return new self($this->message, $this->code, $previous, $this->identifier());
     }
 
     /**
@@ -51,6 +66,20 @@ trait ThrowableTrait
     public static function new(string $message = '', int $code = 0): self
     {
         return new self($message, $code);
+    }
+
+    public function identifier(): string
+    {
+        return $this->throwableIdentifier;
+    }
+
+    public function withIdentifier(string $identifier): self
+    {
+        if ('' === String_::fromString($identifier)->trim()->toString()) {
+            throw InvalidArgumentException::new('Exception identifier cannot be empty.');
+        }
+
+        return new self($this->message, $this->code, $this->getPrevious(), $identifier);
     }
 
     /**
