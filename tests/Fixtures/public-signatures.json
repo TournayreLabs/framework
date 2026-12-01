@@ -14200,11 +14200,11 @@
                     },
                     {
                         "name": "identifier",
-                        "type": "?string",
+                        "type": "string",
                         "optional": true,
                         "default": {
                             "available": true,
-                            "value": null
+                            "value": ""
                         },
                         "variadic": false,
                         "passedByReference": false
@@ -14378,11 +14378,11 @@
                     },
                     {
                         "name": "identifier",
-                        "type": "?string",
+                        "type": "string",
                         "optional": true,
                         "default": {
                             "available": true,
-                            "value": null
+                            "value": ""
                         },
                         "variadic": false,
                         "passedByReference": false
@@ -14556,11 +14556,11 @@
                     },
                     {
                         "name": "identifier",
-                        "type": "?string",
+                        "type": "string",
                         "optional": true,
                         "default": {
                             "available": true,
-                            "value": null
+                            "value": ""
                         },
                         "variadic": false,
                         "passedByReference": false
@@ -14734,11 +14734,11 @@
                     },
                     {
                         "name": "identifier",
-                        "type": "?string",
+                        "type": "string",
                         "optional": true,
                         "default": {
                             "available": true,
-                            "value": null
+                            "value": ""
                         },
                         "variadic": false,
                         "passedByReference": false
@@ -14912,11 +14912,11 @@
                     },
                     {
                         "name": "identifier",
-                        "type": "?string",
+                        "type": "string",
                         "optional": true,
                         "default": {
                             "available": true,
-                            "value": null
+                            "value": ""
                         },
                         "variadic": false,
                         "passedByReference": false
@@ -15176,11 +15176,11 @@
                     },
                     {
                         "name": "identifier",
-                        "type": "?string",
+                        "type": "string",
                         "optional": true,
                         "default": {
                             "available": true,
-                            "value": null
+                            "value": ""
                         },
                         "variadic": false,
                         "passedByReference": false
@@ -15482,11 +15482,11 @@
                     },
                     {
                         "name": "identifier",
-                        "type": "?string",
+                        "type": "string",
                         "optional": true,
                         "default": {
                             "available": true,
-                            "value": null
+                            "value": ""
                         },
                         "variadic": false,
                         "passedByReference": false
@@ -15788,11 +15788,11 @@
                     },
                     {
                         "name": "identifier",
-                        "type": "?string",
+                        "type": "string",
                         "optional": true,
                         "default": {
                             "available": true,
-                            "value": null
+                            "value": ""
                         },
                         "variadic": false,
                         "passedByReference": false
@@ -16094,11 +16094,11 @@
                     },
                     {
                         "name": "identifier",
-                        "type": "?string",
+                        "type": "string",
                         "optional": true,
                         "default": {
                             "available": true,
-                            "value": null
+                            "value": ""
                         },
                         "variadic": false,
                         "passedByReference": false
@@ -16400,11 +16400,11 @@
                     },
                     {
                         "name": "identifier",
-                        "type": "?string",
+                        "type": "string",
                         "optional": true,
                         "default": {
                             "available": true,
-                            "value": null
+                            "value": ""
                         },
                         "variadic": false,
                         "passedByReference": false
@@ -16706,11 +16706,11 @@
                     },
                     {
                         "name": "identifier",
-                        "type": "?string",
+                        "type": "string",
                         "optional": true,
                         "default": {
                             "available": true,
-                            "value": null
+                            "value": ""
                         },
                         "variadic": false,
                         "passedByReference": false
@@ -17012,11 +17012,11 @@
                     },
                     {
                         "name": "identifier",
-                        "type": "?string",
+                        "type": "string",
                         "optional": true,
                         "default": {
                             "available": true,
-                            "value": null
+                            "value": ""
                         },
                         "variadic": false,
                         "passedByReference": false
@@ -17350,11 +17350,11 @@
                     },
                     {
                         "name": "identifier",
-                        "type": "?string",
+                        "type": "string",
                         "optional": true,
                         "default": {
                             "available": true,
-                            "value": null
+                            "value": ""
                         },
                         "variadic": false,
                         "passedByReference": false
@@ -17688,11 +17688,11 @@
                     },
                     {
                         "name": "identifier",
-                        "type": "?string",
+                        "type": "string",
                         "optional": true,
                         "default": {
                             "available": true,
-                            "value": null
+                            "value": ""
                         },
                         "variadic": false,
                         "passedByReference": false
@@ -17994,11 +17994,11 @@
                     },
                     {
                         "name": "identifier",
-                        "type": "?string",
+                        "type": "string",
                         "optional": true,
                         "default": {
                             "available": true,
-                            "value": null
+                            "value": ""
                         },
                         "variadic": false,
                         "passedByReference": false
@@ -18300,11 +18300,11 @@
                     },
                     {
                         "name": "identifier",
-                        "type": "?string",
+                        "type": "string",
                         "optional": true,
                         "default": {
                             "available": true,
-                            "value": null
+                            "value": ""
                         },
                         "variadic": false,
                         "passedByReference": false
@@ -18606,11 +18606,11 @@
                     },
                     {
                         "name": "identifier",
-                        "type": "?string",
+                        "type": "string",
                         "optional": true,
                         "default": {
                             "available": true,
-                            "value": null
+                            "value": ""
                         },
                         "variadic": false,
                         "passedByReference": false
@@ -18912,11 +18912,11 @@
                     },
                     {
                         "name": "identifier",
-                        "type": "?string",
+                        "type": "string",
                         "optional": true,
                         "default": {
                             "available": true,
-                            "value": null
+                            "value": ""
                         },
                         "variadic": false,
                         "passedByReference": false
@@ -19218,11 +19218,11 @@
                     },
                     {
                         "name": "identifier",
-                        "type": "?string",
+                        "type": "string",
                         "optional": true,
                         "default": {
                             "available": true,
-                            "value": null
+                            "value": ""
                         },
                         "variadic": false,
                         "passedByReference": false
@@ -19524,11 +19524,11 @@
                     },
                     {
                         "name": "identifier",
-                        "type": "?string",
+                        "type": "string",
                         "optional": true,
                         "default": {
                             "available": true,
-                            "value": null
+                            "value": ""
                         },
                         "variadic": false,
                         "passedByReference": false
@@ -19744,11 +19744,11 @@
                     },
                     {
                         "name": "identifier",
-                        "type": "?string",
+                        "type": "string",
                         "optional": true,
                         "default": {
                             "available": true,
-                            "value": null
+                            "value": ""
                         },
                         "variadic": false,
                         "passedByReference": false
@@ -19922,11 +19922,11 @@
                     },
                     {
                         "name": "identifier",
-                        "type": "?string",
+                        "type": "string",
                         "optional": true,
                         "default": {
                             "available": true,
-                            "value": null
+                            "value": ""
                         },
                         "variadic": false,
                         "passedByReference": false
@@ -20110,11 +20110,11 @@
                     },
                     {
                         "name": "identifier",
-                        "type": "?string",
+                        "type": "string",
                         "optional": true,
                         "default": {
                             "available": true,
-                            "value": null
+                            "value": ""
                         },
                         "variadic": false,
                         "passedByReference": false
@@ -20298,11 +20298,11 @@
                     },
                     {
                         "name": "identifier",
-                        "type": "?string",
+                        "type": "string",
                         "optional": true,
                         "default": {
                             "available": true,
-                            "value": null
+                            "value": ""
                         },
                         "variadic": false,
                         "passedByReference": false
@@ -20476,11 +20476,11 @@
                     },
                     {
                         "name": "identifier",
-                        "type": "?string",
+                        "type": "string",
                         "optional": true,
                         "default": {
                             "available": true,
-                            "value": null
+                            "value": ""
                         },
                         "variadic": false,
                         "passedByReference": false
@@ -20654,11 +20654,11 @@
                     },
                     {
                         "name": "identifier",
-                        "type": "?string",
+                        "type": "string",
                         "optional": true,
                         "default": {
                             "available": true,
-                            "value": null
+                            "value": ""
                         },
                         "variadic": false,
                         "passedByReference": false
@@ -20832,11 +20832,11 @@
                     },
                     {
                         "name": "identifier",
-                        "type": "?string",
+                        "type": "string",
                         "optional": true,
                         "default": {
                             "available": true,
-                            "value": null
+                            "value": ""
                         },
                         "variadic": false,
                         "passedByReference": false
@@ -21010,11 +21010,11 @@
                     },
                     {
                         "name": "identifier",
-                        "type": "?string",
+                        "type": "string",
                         "optional": true,
                         "default": {
                             "available": true,
-                            "value": null
+                            "value": ""
                         },
                         "variadic": false,
                         "passedByReference": false
@@ -21188,11 +21188,11 @@
                     },
                     {
                         "name": "identifier",
-                        "type": "?string",
+                        "type": "string",
                         "optional": true,
                         "default": {
                             "available": true,
-                            "value": null
+                            "value": ""
                         },
                         "variadic": false,
                         "passedByReference": false
@@ -21366,11 +21366,11 @@
                     },
                     {
                         "name": "identifier",
-                        "type": "?string",
+                        "type": "string",
                         "optional": true,
                         "default": {
                             "available": true,
-                            "value": null
+                            "value": ""
                         },
                         "variadic": false,
                         "passedByReference": false

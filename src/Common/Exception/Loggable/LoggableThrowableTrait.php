@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace TournayreLabs\Common\Exception\Loggable;
 
+use TournayreLabs\Common\Exception\InvalidArgumentException;
 use TournayreLabs\Contracts\Exception\IdentifiedThrowableInterface;
 use TournayreLabs\Contracts\Exception\ThrowableInterface;
 use TournayreLabs\Contracts\Log\LoggerInterface;
@@ -25,11 +26,11 @@ trait LoggableThrowableTrait
     /**
      * @param array<array-key, mixed> $context
      */
-    public function __construct(LoggerInterface $logger, string $message = '', int $code = 0, ?\Throwable $previous = null, array $context = [], ?string $identifier = null)
+    public function __construct(LoggerInterface $logger, string $message = '', int $code = 0, ?\Throwable $previous = null, array $context = [], string $identifier = '')
     {
         $this->logger = $logger;
         $this->context = $context;
-        $this->throwableIdentifier = self::identifierOrDefault($identifier);
+        $this->throwableIdentifier = '' === $identifier ? self::class : $identifier;
 
         parent::__construct($message, $code, $previous);
     }
@@ -68,21 +69,11 @@ trait LoggableThrowableTrait
 
     public function withIdentifier(string $identifier): self
     {
+        if ('' === String_::fromString($identifier)->trim()->toString()) {
+            throw InvalidArgumentException::new('Exception identifier cannot be empty.');
+        }
+
         return new self($this->logger, $this->message, $this->code, $this->getPrevious(), $this->context, $identifier);
-    }
-
-    private static function identifierOrDefault(?string $identifier): string
-    {
-        if (null === $identifier) {
-            return self::class;
-        }
-
-        $value = String_::fromString($identifier)->trim()->toString();
-        if ('' !== $value) {
-            return $identifier;
-        }
-
-        throw new \InvalidArgumentException('Exception identifier cannot be empty.');
     }
 
     /**

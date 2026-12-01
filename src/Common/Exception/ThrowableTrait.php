@@ -18,9 +18,9 @@ trait ThrowableTrait
 {
     private readonly string $throwableIdentifier;
 
-    public function __construct(string $message = '', int $code = 0, ?\Throwable $previous = null, ?string $identifier = null)
+    public function __construct(string $message = '', int $code = 0, ?\Throwable $previous = null, string $identifier = '')
     {
-        $this->throwableIdentifier = self::identifierOrDefault($identifier);
+        $this->throwableIdentifier = '' === $identifier ? self::class : $identifier;
 
         parent::__construct($message, $code, $previous);
     }
@@ -75,21 +75,11 @@ trait ThrowableTrait
 
     public function withIdentifier(string $identifier): self
     {
+        if ('' === String_::fromString($identifier)->trim()->toString()) {
+            throw InvalidArgumentException::new('Exception identifier cannot be empty.');
+        }
+
         return new self($this->message, $this->code, $this->getPrevious(), $identifier);
-    }
-
-    private static function identifierOrDefault(?string $identifier): string
-    {
-        if (null === $identifier) {
-            return self::class;
-        }
-
-        $value = String_::fromString($identifier)->trim()->toString();
-        if ('' !== $value) {
-            return $identifier;
-        }
-
-        throw new \InvalidArgumentException('Exception identifier cannot be empty.');
     }
 
     /**
